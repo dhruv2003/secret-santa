@@ -68,18 +68,6 @@ export default function EasterEggs() {
 
   return (
     <>
-      {/* Fixed Bell Button */}
-      <motion.button
-        onClick={handleBellClick}
-        animate={bellActive ? { rotate: [0, -20, 20, -20, 0] } : {}}
-        transition={{ duration: 0.5 }}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 shadow-lg flex items-center justify-center text-2xl hover:scale-110 transition-transform cursor-pointer"
-        aria-label="Ring the bell"
-        title="Ring me! 🔔"
-      >
-        🔔
-      </motion.button>
-
       {/* Click counter message */}
       <AnimatePresence>
         {clickCount > 0 && clickCount % 5 === 0 && (

@@ -154,12 +154,6 @@ export default function SuccessState({ name }: SuccessStateProps) {
           <div className="flex items-start gap-3">
             <span className="text-green-400">✓</span>
             <p className="text-white/80 text-sm">
-              You&apos;ll receive a confirmation email shortly
-            </p>
-          </div>
-          <div className="flex items-start gap-3">
-            <span className="text-green-400">✓</span>
-            <p className="text-white/80 text-sm">
               After the deadline, you&apos;ll get your Secret Santa assignment
             </p>
           </div>
@@ -188,7 +182,7 @@ export default function SuccessState({ name }: SuccessStateProps) {
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
         onClick={fireConfetti}
-        className="mt-6 text-white/40 hover:text-white/70 text-sm transition-colors"
+        className="mt-6 px-6 py-3 text-white/40 hover:text-white/70 text-sm transition-colors"
       >
         🎊 Click for more joy
       </motion.button>
