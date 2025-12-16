@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ========================================
+   🎄 SECRET SANTA - Global Styles
+   ======================================== */
+
+/* Custom CSS Variables for Christmas Theme */
+:root {
+  --christmas-red: #c41e3a;
+  --christmas-red-light: #dc3545;
+  --christmas-green: #228b22;
+  --christmas-green-dark: #165B33;
+  --christmas-gold: #ffd700;
+  --cream: #fef9e7;
+  --snow-white: #fffafa;
+  --soft-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --glow-red: 0 0 20px rgba(196, 30, 58, 0.3);
+  --glow-green: 0 0 20px rgba(34, 139, 34, 0.3);
+  --glow-gold: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+/* Base styles */
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(180deg, #0f1419 0%, #1a252f 50%, #0f1419 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Festive heading font */
+.font-christmas {
+  font-family: 'Mountains of Christmas', cursive;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for festive vibes */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--christmas-green-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--christmas-red);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--christmas-red-light);
+}
+
+/* Glowing text effect */
+.text-glow {
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5),
+               0 0 20px rgba(255, 215, 0, 0.3),
+               0 0 30px rgba(255, 215, 0, 0.2);
+}
+
+/* Card glow on hover */
+.card-glow:hover {
+  box-shadow: 0 8px 32px rgba(196, 30, 58, 0.2),
+              0 0 0 1px rgba(255, 215, 0, 0.1);
+}
+
+/* Festive button styles */
+.btn-festive {
+  background: linear-gradient(135deg, var(--christmas-red) 0%, #a31830 100%);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(196, 30, 58, 0.4);
+}
+
+.btn-festive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(196, 30, 58, 0.5);
+}
+
+.btn-festive:active {
+  transform: translateY(0);
+}
+
+/* Input focus glow */
+.input-festive:focus {
+  box-shadow: 0 0 0 3px rgba(34, 139, 34, 0.3);
+  border-color: var(--christmas-green);
+}
+
+/* Snowflake animation keyframes */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.3;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+.animate-snowfall {
+  animation: snowfall linear infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Gift card styling */
+.gift-card {
+  background: linear-gradient(135deg, var(--cream) 0%, #fff 100%);
+  border: 2px dashed var(--christmas-green);
+  position: relative;
+  overflow: hidden;
+}
+
+.gift-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 215, 0, 0.05) 50%,
+    transparent 70%
+  );
+  transform: rotate(30deg);
+  pointer-events: none;
+}
+
+/* Ribbon decoration */
+.ribbon {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 75px;
+  height: 75px;
+  overflow: hidden;
+}
+
+.ribbon span {
+  position: absolute;
+  display: block;
+  width: 100px;
+  padding: 8px 0;
+  background: var(--christmas-red);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+  right: -22px;
+  top: 22px;
+  transform: rotate(45deg);
+}
+
+/* Countdown timer styling */
+.countdown-box {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Success checkmark animation */
+@keyframes checkmark {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.checkmark-animate {
+  stroke-dasharray: 100;
+  animation: checkmark 0.8s ease-out forwards;
+}
+
+/* Disable pointer events for snow layer */
+.snow-layer {
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ensure content is clickable above snow */
+.content-layer {
+  position: relative;
+  z-index: 10;
+}
+
+/* Selection color */
+::selection {
+  background: var(--christmas-red);
+  color: white;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--christmas-gold);
+  outline-offset: 2px;
+}
