@@ -20,7 +20,7 @@ export default function Footer() {
 
         {/* Main footer text */}
         <p className="text-white/60 text-sm mb-2">
-          Made with ❤️ and lots of hot cocoa
+          Made with ❤️ by Dhruv Bhagatkar
         </p>
         
         <p className="text-white/40 text-xs">
