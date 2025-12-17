@@ -17,7 +17,7 @@ import Footer from '@/components/Footer';
 
 // Set the deadline - Change this to your desired deadline
 // This should match your Supabase config.submission_deadline
-const SUBMISSION_DEADLINE = new Date('2025-12-19T23:59:59');
+const SUBMISSION_DEADLINE = new Date('2025-12-18T23:59:59');
 
 interface FormData {
   name: string;
