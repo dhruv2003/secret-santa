@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 
 interface EmailData {
@@ -15,8 +16,18 @@ export default function AdminEmailsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
+    // Check authentication
+    if (typeof window !== 'undefined') {
+      const isAuth = localStorage.getItem('admin_auth') === 'true';
+      if (!isAuth) {
+        router.push('/admin/login');
+        return;
+      }
+    }
+
     const fetchEmails = async () => {
       try {
         const response = await fetch('/api/admin/emails');
@@ -35,7 +46,7 @@ export default function AdminEmailsPage() {
     };
 
     fetchEmails();
-  }, []);
+  }, [router]);
 
   const copyToClipboard = (text: string, index: number) => {
     navigator.clipboard.writeText(text);
@@ -101,9 +112,20 @@ export default function AdminEmailsPage() {
         animate={{ opacity: 1, y: 0 }}
         className="max-w-7xl mx-auto"
       >
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">🎅 Admin Email Panel</h1>
-          <p className="text-white/60">Manage and send Secret Santa assignment emails</p>
+        <div className="mb-8 flex justify-between items-start">
+          <div>
+            <h1 className="text-4xl font-bold text-white mb-2">🎅 Admin Email Panel</h1>
+            <p className="text-white/60">Manage and send Secret Santa assignment emails</p>
+          </div>
+          <button
+            onClick={() => {
+              localStorage.removeItem('admin_auth');
+              router.push('/admin/login');
+            }}
+            className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors text-sm"
+          >
+            🚪 Logout
+          </button>
         </div>
 
         {error && (
